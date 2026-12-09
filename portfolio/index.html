@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry S George | QA Engineer & Software Test Engineer</title>
+    <meta name="description" content="Jerry S George - Quality Assurance & Software Test Engineer. Expertise in Manual & Automation Testing, Playwright, Selenium, API Testing, Java, Python, JavaScript, React.">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Cursor follower -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo">J<span>G</span>.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="assets/Jerry_S_George_Resume.pdf" class="btn btn-primary" download>Download Resume</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Available for Freelance & Full-Time Opportunities
+            </div>
+            <h1 class="hero-title">
+                Hi, I'm <span class="gradient-text">Jerry S George</span>
+            </h1>
+            <div class="hero-typing" id="typing"></div>
+            <p class="hero-subtitle">
+                Quality Assurance &amp; Software Test Engineer specializing in Manual &amp; Automation Testing, API Testing, and Web Application Testing across the SDLC/STLC.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Testing Tools</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label">Major Projects</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary btn-large">View My Work</a>
+                <a href="#contact" class="btn btn-outline btn-large">Let's Talk</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-card">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="code-lang">playwright.config.js</div>
+                </div>
+                <div class="code-body">
+                    <div class="code-line"><span class="code-key">import</span> { <span class="code-key">test</span>, <span class="code-key">expect</span> } <span class="code-key">from</span> <span class="code-string">'@playwright/test'</span>;</div>
+                    <div class="code-line test-fn"><span class="code-key">test</span>(<span class="code-string">'HRMS Login Flow'</span>, <span class="code-key">async</span> ({ <span class="code-key">page</span> }) =&gt; {</div>
+                    <div class="code-line indent"><span class="code-key">await</span> page.goto(<span class="code-string">'/login'</span>);</div>
+                    <div class="code-line indent"><span class="code-key">await</span> page.fill(<span class="code-string">'[data-testid="email"]'</span>, <span class="code-string">'user@example.com'</span>);</div>
+                    <div class="code-line indent"><span class="code-key">await</span> page.click(<span class="code-string">'button[type="submit"]'</span>);</div>
+                    <div class="code-line indent"><span class="code-key">await</span> expect(page).<span class="code-func">toHaveURL</span>(<span class="code-string">'/dashboard'</span>);</div>
+                    <div class="code-line test-fn-end">});</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About <span>Me</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">I'm a dedicated QA Engineer passionate about building quality into every stage of the software development lifecycle.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="profile-frame">
+                        <div class="profile-placeholder">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <div class="about-badge">
+                        <i class="fa-solid fa-bug-slash"></i>
+                        <span>Bug Hunter & Quality Advocate</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Quality Assurance / Software Test Engineer</h3>
+                    <p class="lead">
+                        I'm <strong>Jerry S George</strong>, a QA Engineer based in Kottayam, Kerala, India. I ensure functional accuracy and system reliability across HRMS and ERP applications through comprehensive Manual and Automation Testing.
+                    </p>
+                    <p>
+                        Currently automating web application workflows using <strong>Playwright with JavaScript</strong>, with hands-on experience in <strong>Selenium WebDriver</strong>, <strong>Cucumber (BDD)</strong>, <strong>Postman</strong> (API Testing), and <strong>JMeter</strong> (Performance Testing). I'm an MCA graduate (2025) with a strong programming foundation in Java and Python.
+                    </p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span class="detail-label">Location</span>
+                                <span class="detail-value">Kottayam, Kerala, India</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span class="detail-label">Email</span>
+                                <span class="detail-value">jerrysgeorge2001@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span class="detail-label">Phone</span>
+                                <span class="detail-value">+91 6282587449</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <div>
+                                <span class="detail-label">Available</span>
+                                <span class="detail-value">For Hire</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-social">
+                        <a href="https://linkedin.com/in/jerry-s-george" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/G0DZuK" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                        <a href="mailto:jerrysgeorge2001@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical <span>Skills</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">A comprehensive toolkit for ensuring software quality from design to deployment.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-cat-header">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>QA &amp; Testing</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Manual Testing</span>
+                        <span class="skill-tag">Automation Testing</span>
+                        <span class="skill-tag">Functional Testing</span>
+                        <span class="skill-tag">Regression Testing</span>
+                        <span class="skill-tag">Smoke Testing</span>
+                        <span class="skill-tag">Test Case Design</span>
+                        <span class="skill-tag">Bug/Defect Reporting</span>
+                        <span class="skill-tag">API Testing</span>
+                        <span class="skill-tag">Performance Testing</span>
+                        <span class="skill-tag">Agile / Scrum</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-header">
+                        <i class="fa-solid fa-tools"></i>
+                        <span>Tools</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Selenium WebDriver</span>
+                        <span class="skill-tag">Playwright</span>
+                        <span class="skill-tag">Cucumber (BDD)</span>
+                        <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">JMeter</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Jenkins CI/CD</span>
+                        <span class="skill-tag">Git &amp; GitHub</span>
+                        <span class="skill-tag">Maven</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-header">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Programming</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-header">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Frameworks &amp; DB</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Page Object Model</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-cat-header">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span>Domain</span>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HRMS</span>
+                        <span class="skill-tag">ERP Systems</span>
+                        <span class="skill-tag">SDLC / STLC</span>
+                        <span class="skill-tag">Web Applications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional <span>Experience</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge">Current</span>
+                        <h3>Jr. Software Tester</h3>
+                        <span class="timeline-company">Progbiz Pvt Ltd</span>
+                        <span class="timeline-date">July 2026 – Present</span>
+                        <ul class="timeline-list">
+                            <li>Perform Manual and Automation Testing for HRMS and ERP applications, ensuring functional accuracy and system reliability.</li>
+                            <li>Design and execute detailed test cases covering functional, regression, and smoke testing scenarios.</li>
+                            <li>Automate web application workflows using Playwright with JavaScript to improve test coverage and reduce manual effort.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">Hands-on QA &amp; development projects showcasing my testing and automation capabilities.</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-badge">Automation</div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>DemoQA Selenium Automation Framework</h3>
+                                <p>POM-structured Selenium WebDriver automation framework in Java with Maven, automating 10 functional modules of DemoQA.</p>
+                                <div class="project-tech">
+                                    <span>Java</span>
+                                    <span>Selenium WebDriver</span>
+                                    <span>TestNG</span>
+                                    <span>Maven</span>
+                                    <span>POM</span>
+                                </div>
+                                <a href="https://github.com/G0DZuK/DemoQA-Selenium-Automation" target="_blank" rel="noopener" class="project-link">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-badge">ML &amp; QA</div>
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h3>Phishing Website Detection System</h3>
+                                <p>ML-based phishing detection achieving 95% classification accuracy, with a responsive React/Django UI and full regression testing.</p>
+                                <div class="project-tech">
+                                    <span>Python</span>
+                                    <span>Machine Learning</span>
+                                    <span>React</span>
+                                    <span>Django</span>
+                                    <span>SQLite</span>
+                                </div>
+                                <a href="#" class="project-link">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications" id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Certifications <span>&amp; Achievements</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3>AI-Powered Software Testing</h3>
+                    <span class="cert-issuer">Entri Elevate</span>
+                    <span class="cert-date">Oct 2025 – July 2026 &nbsp;|&nbsp; Grade: A (91/100)</span>
+                    <p class="cert-desc">Manual &amp; Automation Testing (Selenium, Java), API Testing, Performance Testing, POM, Maven.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-badge-check"></i>
+                    </div>
+                    <h3>NSDC Certified</h3>
+                    <span class="cert-issuer">Software Testing</span>
+                    <span class="cert-date">National Skill Development Corporation</span>
+                    <p class="cert-desc">Government-recognized certification in Software Testing.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3>Illinoid Certified Software Tester</h3>
+                    <span class="cert-issuer">Illinoid</span>
+                    <span class="cert-date">Professional Software Testing Certification</span>
+                    <p class="cert-desc">Industry-recognized software testing credential.</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h3>Big Data Computing</h3>
+                    <span class="cert-issuer">NPTEL</span>
+                    <span class="cert-date">8-Week Certification</span>
+                    <p class="cert-desc">NPTEL certification in Big Data Computing technologies.</p>
+                </div>
+            </div>
+            <div class="achievements-note">
+                <h4>Publications &amp; Achievements</h4>
+                <ul>
+                    <li>Published research paper on Computer Assisted Learning — IJETMS, Vol-06, Issue-05 (2022).</li>
+                    <li>Co-authored research paper on Green Computing — IJARTET, Vol-8, Special Issue 1 (2021).</li>
+                    <li>MCA Graduate — CGPA: 8.02 | BCA Graduate — CGPA: 7.48 (Kristu Jyoti College, MG University)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In <span>Touch</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-desc">I'm currently open to freelance opportunities and full-time roles. Let's build something great together.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span>Email</span>
+                            <a href="mailto:jerrysgeorge2001@gmail.com">jerrysgeorge2001@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <span>Phone</span>
+                            <a href="tel:+916282587449">+91 6282587449</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span>Location</span>
+                            <span>Kottayam, Kerala, India</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <div>
+                            <span>LinkedIn</span>
+                            <a href="https://linkedin.com/in/jerry-s-george" target="_blank" rel="noopener">linkedin.com/in/jerry-s-george</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-brands fa-github"></i>
+                        <div>
+                            <span>GitHub</span>
+                            <a href="https://github.com/G0DZuK" target="_blank" rel="noopener">github.com/G0DZuK</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" name="subject" placeholder="How can I help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                    </form>
+                    <div class="form-message" id="formMessage"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">J<span>G</span>.</a>
+                <p class="footer-copy">
+                    &copy; <span id="year"></span> Jerry S George. QA &amp; Software Test Engineer. Built with passion for quality.
+                </p>
+                <div class="footer-social">
+                    <a href="https://linkedin.com/in/jerry-s-george" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/G0DZuK" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:jerrysgeorge2001@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

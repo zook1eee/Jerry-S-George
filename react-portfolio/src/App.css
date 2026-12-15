@@ -124,10 +124,13 @@ body.cursor-active .cursor-outline {
     backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
 }
 .navbar.scrolled { padding: 0.8rem 0; background: rgba(10, 10, 15, 0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-.nav-container { display: flex; align-items: center; justify-content: space-between; }
+.nav-container {
+    max-width: 1180px; width: 100%; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
 .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); }
 .logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); align-items: center; }
 .nav-link {
     font-size: 0.95rem; font-weight: 500; color: var(--text-muted);
     transition: var(--transition); position: relative;
@@ -148,7 +151,9 @@ body.cursor-active .cursor-outline {
 /* Hero */
 .hero {
     position: relative; min-height: 100vh; display: flex;
-    align-items: center; padding-top: 90px; padding-bottom: 100px; overflow: hidden;
+    align-items: center; gap: 3rem;
+    padding: 90px max(1.5rem, calc((100% - 1180px) / 2 + 1.5rem)) 100px;
+    overflow: hidden;
 }
 .hero-content { flex: 1; position: relative; z-index: 2; }
 .hero-badge {

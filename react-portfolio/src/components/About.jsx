@@ -1,4 +1,4 @@
-import { UserTie, BugSlash, Linkedin, Github, Mail, MapPin, Envelope, Phone, Calendar } from "lucide-react";
+import { Mail, MapPin, Phone, Calendar } from "lucide-react";
 
 export default function About() {
   return (

@@ -1,13 +1,13 @@
-import { ListCheck, Tools, Code, Layers, Building2 } from "lucide-react";
+import { ListChecks, Wrench, Code, Layers, Building2 } from "lucide-react";
 
 const categories = [
   {
-    icon: <ListCheck size={22} strokeWidth={2} />,
+    icon: <ListChecks size={22} strokeWidth={2} />,
     title: "QA & Testing",
     tags: ["Manual Testing", "Automation Testing", "Functional Testing", "Regression Testing", "Smoke Testing", "Test Case Design", "Bug/Defect Reporting", "API Testing", "Performance Testing", "Agile / Scrum"],
   },
   {
-    icon: <Tools size={22} strokeWidth={2} />,
+    icon: <Wrench size={22} strokeWidth={2} />,
     title: "Tools",
     tags: ["Selenium WebDriver", "Playwright", "Cucumber (BDD)", "Postman", "JMeter", "Jira", "Jenkins CI/CD", "Git & GitHub", "Maven"],
   },

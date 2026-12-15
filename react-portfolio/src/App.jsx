@@ -1,23 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import {
-  Linkedin,
-  Github,
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
-  UserTie,
-  BugSlash,
-  CheckCircle2,
-  BadgeCheck,
-  Award,
-  BookOpen,
-  Code,
-  Layers,
-  Building2,
-  ArrowUpRightFromSquare,
-  Send,
-} from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";

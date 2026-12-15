@@ -1,8 +1,8 @@
-import { Certificate, BadgeCheck, Award, BookOpen } from "lucide-react";
+import { FileCheck, BadgeCheck, Award, BookOpen } from "lucide-react";
 
 const certs = [
   {
-    icon: <Certificate size={24} strokeWidth={2} />,
+    icon: <FileCheck size={24} strokeWidth={2} />,
     title: "AI-Powered Software Testing",
     issuer: "Entri Elevate",
     date: "Oct 2025 – July 2026 | Grade: A (91/100)",

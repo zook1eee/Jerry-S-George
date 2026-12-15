@@ -100,13 +100,13 @@ export default function Hero() {
             <div className="code-lang">playwright.config.js</div>
           </div>
           <div className="code-body">
-            <div className="code-line"><span className="code-key">import</span> { <span className="code-key">test</span>, <span className="code-key">expect</span> } <span className="code-key">from</span> <span className="code-string">'@playwright/test'</span>;</div>
-            <div className="code-line test-fn"><span className="code-key">test</span>(<span className="code-string">'HRMS Login Flow'</span>, <span className="code-key">async</span> ({ <span className="code-key">page</span> }) =&gt; {</div>
+            <div className="code-line"><span className="code-key">import</span> {"{"} <span className="code-key">test</span>, <span className="code-key">expect</span> {"}"} <span className="code-key">from</span> <span className="code-string">'@playwright/test'</span>;</div>
+            <div className="code-line test-fn"><span className="code-key">test</span>(<span className="code-string">'HRMS Login Flow'</span>, <span className="code-key">async</span> ({"{"} <span className="code-key">page</span> {"}"}) =&gt; {"{"}</div>
             <div className="code-line indent"><span className="code-key">await</span> page.goto(<span className="code-string">'/login'</span>);</div>
             <div className="code-line indent"><span className="code-key">await</span> page.fill(<span className="code-string">'[data-testid="email"]'</span>, <span className="code-string">'user@example.com'</span>);</div>
             <div className="code-line indent"><span className="code-key">await</span> page.click(<span className="code-string">'button[type="submit"]'</span>);</div>
             <div className="code-line indent"><span className="code-key">await</span> expect(page).<span className="code-func">toHaveURL</span>(<span className="code-string">'/dashboard'</span>);</div>
-            <div className="code-line test-fn-end">});</div>
+            <div className="code-line test-fn-end">{"}"});</div>
           </div>
         </div>
       </div>

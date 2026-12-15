@@ -237,9 +237,14 @@
         }
 
         .nav-container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1rem;
         }
 
         .logo {
@@ -255,7 +260,7 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: clamp(1rem, 2vw, 2rem);
             align-items: center;
         }
 
@@ -318,8 +323,8 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 90px;
-            padding-bottom: 100px;
+            gap: 3rem;
+            padding: 90px max(1.5rem, calc((100% - 1180px) / 2 + 1.5rem)) 100px;
             overflow: hidden;
         }
 

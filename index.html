@@ -87,6 +87,25 @@
             transform: translateY(0);
         }
 
+        .nav-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(17, 17, 17, 0.36);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease), visibility 0.3s;
+        }
+
+        .nav-backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
         /* Floating Top Pill Navbar */
         .floating-nav-wrap {
             position: fixed;
@@ -274,20 +293,36 @@
             }
         }
 
-        /* Center Portrait / Monogram Card overlapping ENGINEER */
+        /* Center Portrait / Monogram Card below ENGINEER */
         .hero-card-anchor {
             position: relative;
             z-index: 2;
-            margin-top: -2.2rem;
+            margin-top: 2rem;
             perspective: 1200px;
         }
 
-        .flip-card {
+        .card-slot {
             width: clamp(190px, 22vw, 250px);
             height: clamp(235px, 27vw, 310px);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .traveling-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 50;
+            perspective: 1200px;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .flip-card {
+            width: 100%;
+            height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.25s ease-out;
         }
 
         .flip-face {
@@ -945,6 +980,30 @@
 <body>
     <div class="grain-overlay" aria-hidden="true"></div>
 
+    <!-- Single Shared Traveling 3D Card -->
+    <div class="traveling-card" id="travelingCard" aria-hidden="true">
+        <div class="flip-card" id="travelingCardInner">
+            <div class="flip-face flip-front">
+                <div class="card-tag">Kottayam, Kerala</div>
+                <div class="card-mono">JG.</div>
+                <div class="card-bottom">
+                    <span>Jerry S George</span>
+                    <span>QA</span>
+                </div>
+            </div>
+            <div class="flip-face flip-back">
+                <div class="card-tag">MCA (8.02) • Progbiz</div>
+                <div class="card-mono">2+</div>
+                <div class="card-bottom">
+                    <span>Playwright • Selenium</span>
+                    <span>✓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
     <!-- Floating Pill Navbar -->
     <div class="floating-nav-wrap" id="floatingNavWrap">
         <nav class="floating-nav" aria-label="Primary Navigation">
@@ -986,26 +1045,9 @@
                 QA &amp; TEST<br>ENGINEER
             </h1>
 
-            <!-- Center Portrait / Monogram Card -->
+            <!-- Center Portrait / Monogram Card Slot -->
             <div class="hero-card-anchor">
-                <div class="flip-card" id="heroFlipCard">
-                    <div class="flip-face flip-front">
-                        <div class="card-tag">Kottayam, Kerala</div>
-                        <div class="card-mono">JG.</div>
-                        <div class="card-bottom">
-                            <span>Jerry S George</span>
-                            <span>QA</span>
-                        </div>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="card-tag">Manual &amp; Automation</div>
-                        <div class="card-mono">2+</div>
-                        <div class="card-bottom">
-                            <span>Playwright • Selenium</span>
-                            <span>★</span>
-                        </div>
-                    </div>
-                </div>
+                <div class="card-slot" id="heroCardSlot" aria-hidden="true"></div>
             </div>
 
             <!-- 3D Glossy Lightning Bolt -->
@@ -1039,25 +1081,8 @@
                     </p>
                 </div>
 
-                <!-- Scroll-linked 3D Card Anchor -->
-                <div class="flip-card" id="bioFlipCard" style="pointer-events: none;">
-                    <div class="flip-face flip-front">
-                        <div class="card-tag">Progbiz Pvt Ltd</div>
-                        <div class="card-mono">QA.</div>
-                        <div class="card-bottom">
-                            <span>HRMS &amp; ERP</span>
-                            <span>2026</span>
-                        </div>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="card-tag">MCA Graduate (8.02)</div>
-                        <div class="card-mono">95%</div>
-                        <div class="card-bottom">
-                            <span>ML &amp; Automation</span>
-                            <span>✓</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- Scroll-linked 3D Card Destination Slot -->
+                <div class="card-slot" id="bioCardSlot" aria-hidden="true" style="margin: 0 auto;"></div>
 
                 <div class="bio-right blur-reveal">
                     <p>
@@ -1397,6 +1422,7 @@
         const floatingNavWrap = document.getElementById('floatingNavWrap');
         const menuToggle = document.getElementById('menuToggle');
         const navDropdown = document.getElementById('navDropdown');
+        const navBackdrop = document.getElementById('navBackdrop');
         let navOpen = false;
         let navTimer = null;
 
@@ -1406,7 +1432,10 @@
             floatingNavWrap.classList.add('docked-right');
             menuToggle.setAttribute('aria-expanded', 'true');
             navTimer = setTimeout(() => {
-                if (navOpen) navDropdown.classList.add('open');
+                if (navOpen) {
+                    navDropdown.classList.add('open');
+                    navBackdrop.classList.add('visible');
+                }
             }, 420);
         }
 
@@ -1414,6 +1443,7 @@
             clearTimeout(navTimer);
             navOpen = false;
             navDropdown.classList.remove('open');
+            navBackdrop.classList.remove('visible');
             menuToggle.setAttribute('aria-expanded', 'false');
             navTimer = setTimeout(() => {
                 if (!navOpen) floatingNavWrap.classList.remove('docked-right');
@@ -1424,6 +1454,7 @@
             if (navOpen) closeNavMenu();
             else openNavMenu();
         });
+        navBackdrop.addEventListener('click', closeNavMenu);
         navDropdown.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', closeNavMenu);
         });
@@ -1444,22 +1475,37 @@
         statementEl.innerHTML = words.map(w => `<span class="statement-word">${w}</span>`).join(' ');
         const wordSpans = statementEl.querySelectorAll('.statement-word');
 
-        // Scroll-Linked 3D Card Flip & Word Reveal
-        const heroFlipCard = document.getElementById('heroFlipCard');
-        const bioFlipCard = document.getElementById('bioFlipCard');
+        // Scroll-Linked Shared 3D Card Travel & Flip + Word Reveal
+        const heroCardSlot = document.getElementById('heroCardSlot');
+        const bioCardSlot = document.getElementById('bioCardSlot');
+        const travelingCard = document.getElementById('travelingCard');
+        const travelingCardInner = document.getElementById('travelingCardInner');
 
         function handleScrollEffects() {
             const scrollY = window.scrollY;
             const winH = window.innerHeight;
 
-            // Hero card rotates slightly as you scroll down
-            const heroProgress = Math.min(Math.max(scrollY / (winH * 0.75), 0), 1);
-            heroFlipCard.style.transform = `rotateY(${heroProgress * 180}deg)`;
+            // Measure Hero & Bio slots in document coordinates
+            const hRect = heroCardSlot.getBoundingClientRect();
+            const bRect = bioCardSlot.getBoundingClientRect();
+            const hTop = hRect.top + scrollY;
+            const hLeft = hRect.left + window.scrollX;
+            const bTop = bRect.top + scrollY;
+            const bLeft = bRect.left + window.scrollX;
 
-            // Bio card flips from front to crimson back as bio enters view
-            const bioRect = bioFlipCard.getBoundingClientRect();
-            const bioProgress = Math.min(Math.max((winH - bioRect.top) / (winH * 0.85), 0), 1);
-            bioFlipCard.style.transform = `rotateY(${bioProgress * 180}deg)`;
+            // Travel from Hero slot (scrollY = 0) to Bio slot (centered in viewport)
+            const endScroll = Math.max(1, bTop - (winH - bRect.height) / 2);
+            const progress = Math.min(Math.max(scrollY / endScroll, 0), 1);
+
+            const curLeft = hLeft + (bLeft - hLeft) * progress;
+            const curTop = hTop + (bTop - hTop) * progress;
+            const curW = hRect.width + (bRect.width - hRect.width) * progress;
+            const curH = hRect.height + (bRect.height - hRect.height) * progress;
+
+            travelingCard.style.width = `${curW}px`;
+            travelingCard.style.height = `${curH}px`;
+            travelingCard.style.transform = `translate3d(${curLeft}px, ${curTop}px, 0)`;
+            travelingCardInner.style.transform = `rotateY(${progress * 180}deg)`;
 
             // Word-by-word reveal
             const stmtRect = statementEl.getBoundingClientRect();
@@ -1471,6 +1517,7 @@
         }
 
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
+        window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
 
         // Contact Form Mailto Handler

@@ -1532,6 +1532,11 @@
             });
         }
 
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
         window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
@@ -1539,7 +1544,7 @@
         // Intro Title Sequence: centered large title first, then shrink to rest & reveal page
         (function runHeroIntro() {
             const heroTitle = document.querySelector('.hero-display');
-            if (!heroTitle || window.scrollY > 40) return;
+            if (!heroTitle) return;
 
             document.body.classList.add('intro-pending');
             const rect = heroTitle.getBoundingClientRect();

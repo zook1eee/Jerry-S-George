@@ -1,58 +1,24 @@
-# Jerry S George — QA Engineer & Software Test Engineer Portfolio
+# Jerry S George — QA & Software Test Engineer Portfolio
 
-Portfolio repository for **Jerry S George**, showcasing experience in Manual & Automation Testing, Playwright, Selenium, API Testing, Java, Python, JavaScript, and React.
+Portfolio website for **Jerry S George**, showcasing experience in Manual & Automation Testing, Playwright, Selenium, API Testing, Java, Python, JavaScript, and React.
 
 ## Project Structure
 
 ```text
 .
-├── Jerry_Portfolio.html          # Standalone single-file HTML/CSS/JS portfolio
+├── index.html                    # Main single-file portfolio website
 ├── Jerry_S_George_Resume.pdf     # Resume PDF
-├── portfolio/                    # Multi-file static HTML/CSS/JS portfolio
-│   ├── index.html
-│   ├── css/style.css
-│   ├── js/script.js
-│   └── assets/Jerry_S_George_Resume.pdf
-└── react-portfolio/              # React + Vite portfolio application
-    ├── index.html
-    ├── package.json
-    ├── vite.config.js
-    ├── public/assets/Jerry_S_George_Resume.pdf
-    └── src/
-        ├── App.jsx
-        ├── App.css
-        ├── main.jsx
-        └── components/           # Navbar, Hero, About, Skills, Experience, Projects, Certifications, Contact, Footer
+├── README.md
+└── .gitignore
 ```
 
-## How to Run
+## How to Run Locally
 
-### 1. React + Vite Portfolio (`react-portfolio/`)
+- **Quick view:** Open `index.html` directly in your browser.
+- **Local HTTP server (recommended):**
 
-Requires **Node.js** and **npm**.
-
-```bash
-cd react-portfolio
-npm install
-npm run dev
-```
-
-To create a production build and preview it locally:
-
-```bash
-npm run build
-npm run preview
-```
-
-### 2. Static Portfolio (`portfolio/` or `Jerry_Portfolio.html`)
-
-- **Quick view:** Open `Jerry_Portfolio.html` or `portfolio/index.html` directly in your browser.
-- **Local HTTP server (optional):**
-
-```bash
-# Using Python
+```powershell
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/Jerry_Portfolio.html` or `http://localhost:8000/portfolio/` in your browser.
-
+Then open `http://localhost:8000/` in your browser.

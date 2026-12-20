@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jerry S George — QA & Software Test Engineer</title>
+    <title>Jerry S George</title>
     <meta name="description"
         content="Jerry S George - Quality Assurance & Software Test Engineer. Expertise in Manual & Automation Testing, Playwright, Selenium, API Testing, Java, Python, JavaScript, React.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +97,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            transition: left 0.45s var(--ease), transform 0.45s var(--ease);
+        }
+
+        .floating-nav-wrap.docked-right {
+            left: calc(100% - 20px);
+            transform: translateX(-100%);
+            align-items: flex-end;
         }
 
         .floating-nav {
@@ -154,13 +161,22 @@
             padding: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-            display: none;
+            display: flex;
             flex-direction: column;
             gap: 4px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-8px) scale(0.97);
+            transform-origin: top right;
+            transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
         }
 
         .nav-dropdown.open {
-            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
         }
 
         .nav-dropdown a {
@@ -512,7 +528,6 @@
 
         .project-card {
             display: block;
-            group: true;
         }
 
         .project-visual {
@@ -869,10 +884,14 @@
         }
 
         .footer-watermark {
-            font-size: clamp(3.2rem, 12vw, 10.5rem);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0 1.5rem;
+            font-size: clamp(2.1rem, 9.5vw, 9.2rem);
             font-weight: 800;
-            letter-spacing: -0.05em;
-            line-height: 0.88;
+            letter-spacing: -0.045em;
+            line-height: 0.9;
             text-align: center;
             color: rgba(255, 255, 255, 0.06);
             user-select: none;
@@ -927,7 +946,7 @@
     <div class="grain-overlay" aria-hidden="true"></div>
 
     <!-- Floating Pill Navbar -->
-    <div class="floating-nav-wrap">
+    <div class="floating-nav-wrap" id="floatingNavWrap">
         <nav class="floating-nav" aria-label="Primary Navigation">
             <a href="#hero-section" class="nav-brand">Jerry S George</a>
             <button class="nav-menu-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -1102,7 +1121,7 @@
         <div class="container">
             <div class="section-header-row blur-reveal">
                 <h2 class="section-h2">Featured<br>Projects</h2>
-                <a href="https://github.com/G0DZuK" target="_blank" rel="noopener noreferrer" class="arrow-btn">
+                <a href="https://github.com/zook1eee" target="_blank" rel="noopener noreferrer" class="arrow-btn">
                     View All Work <span class="arrow-box">↗</span>
                 </a>
             </div>
@@ -1320,10 +1339,11 @@
                     <div class="social-squares">
                         <a href="https://linkedin.com/in/jerry-s-george" target="_blank" rel="noopener noreferrer"
                             class="social-sq">LinkedIn</a>
-                        <a href="https://github.com/G0DZuK" target="_blank" rel="noopener noreferrer"
+                        <a href="https://github.com/zook1eee" target="_blank" rel="noopener noreferrer"
                             class="social-sq">GitHub</a>
                         <a href="mailto:jerrysgeorge2001@gmail.com" class="social-sq">Email</a>
                         <a href="tel:+916282587449" class="social-sq">+91 6282587449</a>
+                        <a href="tel:+919847242455" class="social-sq">+91 9847242455</a>
                     </div>
                 </div>
 
@@ -1363,27 +1383,49 @@
                 <div>
                     <span class="footer-label">/Contact</span>
                     <a href="mailto:jerrysgeorge2001@gmail.com" class="footer-contact-link">jerrysgeorge2001@gmail.com</a>
+                    <a href="tel:+919847242455" class="footer-contact-link">+91 9847242455</a>
                     <a href="tel:+916282587449" class="footer-contact-link">+91 6282587449</a>
                     <span class="footer-label" style="margin-top: 0.75rem;">Kottayam, Kerala, India</span>
                 </div>
             </div>
-            <div class="footer-watermark" aria-hidden="true">JERRY S GEORGE</div>
         </div>
+        <div class="footer-watermark" aria-hidden="true">JERRY S GEORGE</div>
     </footer>
 
     <script>
-        // Floating Navbar Dropdown
+        // Floating Navbar Dropdown (move right first, then open dropdown)
+        const floatingNavWrap = document.getElementById('floatingNavWrap');
         const menuToggle = document.getElementById('menuToggle');
         const navDropdown = document.getElementById('navDropdown');
+        let navOpen = false;
+        let navTimer = null;
+
+        function openNavMenu() {
+            clearTimeout(navTimer);
+            navOpen = true;
+            floatingNavWrap.classList.add('docked-right');
+            menuToggle.setAttribute('aria-expanded', 'true');
+            navTimer = setTimeout(() => {
+                if (navOpen) navDropdown.classList.add('open');
+            }, 420);
+        }
+
+        function closeNavMenu() {
+            clearTimeout(navTimer);
+            navOpen = false;
+            navDropdown.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            navTimer = setTimeout(() => {
+                if (!navOpen) floatingNavWrap.classList.remove('docked-right');
+            }, 220);
+        }
+
         menuToggle.addEventListener('click', () => {
-            const isOpen = navDropdown.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            if (navOpen) closeNavMenu();
+            else openNavMenu();
         });
         navDropdown.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navDropdown.classList.remove('open');
-                menuToggle.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', closeNavMenu);
         });
 
         // Blur-to-Sharp Intersection Observer

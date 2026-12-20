@@ -1458,6 +1458,7 @@
         <div class="footer-watermark" aria-hidden="true">JERRY S GEORGE</div>
     </footer>
 
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script>
         // Floating Navbar Dropdown (move right first, then open dropdown)
         const floatingNavWrap = document.getElementById('floatingNavWrap');
@@ -1565,6 +1566,34 @@
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
         window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
+
+        // Smooth Inertia Scrolling (Lenis)
+        if (typeof Lenis !== 'undefined') {
+            const lenis = new Lenis({
+                duration: 1.15,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+            });
+            lenis.on('scroll', handleScrollEffects);
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const targetId = anchor.getAttribute('href');
+                    if (targetId && targetId.length > 1) {
+                        const targetEl = document.querySelector(targetId);
+                        if (targetEl) {
+                            e.preventDefault();
+                            lenis.scrollTo(targetEl, { duration: 1.2 });
+                        }
+                    }
+                });
+            });
+        }
 
         // Intro Title Sequence: type centered large title with keystroke audio cue, then shrink to rest & reveal page
         (function runHeroIntro() {

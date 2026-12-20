@@ -260,6 +260,17 @@
             user-select: none;
             position: relative;
             z-index: 1;
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+
+        .intro-item {
+            transition: opacity 0.75s var(--ease), filter 0.75s var(--ease);
+        }
+
+        body.intro-pending .intro-item {
+            opacity: 0 !important;
+            filter: blur(6px);
         }
 
         /* 3D Glossy Shapes */
@@ -981,7 +992,7 @@
     <div class="grain-overlay" aria-hidden="true"></div>
 
     <!-- Single Shared Traveling 3D Card -->
-    <div class="traveling-card" id="travelingCard" aria-hidden="true">
+    <div class="traveling-card intro-item" id="travelingCard" aria-hidden="true">
         <div class="flip-card" id="travelingCardInner">
             <div class="flip-face flip-front">
                 <div class="card-tag">Kottayam, Kerala</div>
@@ -1005,7 +1016,7 @@
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
     <!-- Floating Pill Navbar -->
-    <div class="floating-nav-wrap" id="floatingNavWrap">
+    <div class="floating-nav-wrap intro-item" id="floatingNavWrap">
         <nav class="floating-nav" aria-label="Primary Navigation">
             <a href="#hero-section" class="nav-brand">Jerry S George</a>
             <button class="nav-menu-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -1028,7 +1039,7 @@
     <header class="hero" id="hero-section">
         <div class="hero-center">
             <!-- 3D Glossy 4-Point Star -->
-            <svg class="shape-3d shape-star" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <svg class="shape-3d shape-star intro-item" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="starGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#C084FC" />
@@ -1051,7 +1062,7 @@
             </div>
 
             <!-- 3D Glossy Lightning Bolt -->
-            <svg class="shape-3d shape-bolt" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <svg class="shape-3d shape-bolt intro-item" viewBox="0 0 100 100" fill="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="boltGrad" x1="15" y1="5" x2="85" y2="95" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#A855F7" />
@@ -1064,7 +1075,7 @@
             </svg>
         </div>
 
-        <div class="hero-meta-row">
+        <div class="hero-meta-row intro-item">
             <div class="hero-year">©2026</div>
             <div class="mono-label">/ENSURING QUALITY AT EVERY STEP</div>
         </div>
@@ -1508,6 +1519,34 @@
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
         window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
+
+        // Intro Title Sequence: centered large title first, then shrink to rest & reveal page
+        (function runHeroIntro() {
+            const heroTitle = document.querySelector('.hero-display');
+            if (!heroTitle || window.scrollY > 40) return;
+
+            document.body.classList.add('intro-pending');
+            const rect = heroTitle.getBoundingClientRect();
+            const offsetY = window.innerHeight / 2 - (rect.top + rect.height / 2);
+            const startScale = window.innerWidth < 768 ? 1.18 : 1.32;
+
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${startScale})`;
+
+            requestAnimationFrame(() => {
+                heroTitle.style.transition = 'opacity 0.55s var(--ease)';
+                heroTitle.style.opacity = '1';
+
+                setTimeout(() => {
+                    heroTitle.style.transition = 'transform 0.9s var(--ease)';
+                    heroTitle.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+                    setTimeout(() => {
+                        document.body.classList.remove('intro-pending');
+                    }, 420);
+                }, 700);
+            });
+        })();
 
         // Contact Form Mailto Handler
         document.getElementById('contactForm').addEventListener('submit', (e) => {

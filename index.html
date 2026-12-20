@@ -1573,31 +1573,47 @@
 
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             const audioCtx = AudioCtx ? new AudioCtx() : null;
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-                const unlockAudio = () => {
-                    audioCtx.resume().catch(() => {});
-                    window.removeEventListener('pointerdown', unlockAudio);
-                    window.removeEventListener('keydown', unlockAudio);
-                };
-                window.addEventListener('pointerdown', unlockAudio, { once: true });
-                window.addEventListener('keydown', unlockAudio, { once: true });
-            }
 
             function playKeyTick() {
                 if (!audioCtx || audioCtx.state !== 'running') return;
                 const now = audioCtx.currentTime;
+
+                // Tactile key click body
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(220 + Math.random() * 90, now);
-                osc.frequency.exponentialRampToValueAtTime(75, now + 0.025);
-                gain.gain.setValueAtTime(0.06, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+                osc.frequency.setValueAtTime(320 + Math.random() * 120, now);
+                osc.frequency.exponentialRampToValueAtTime(85, now + 0.032);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 0.03);
+                osc.stop(now + 0.04);
+
+                // Crisp high-end switch snap
+                const snap = audioCtx.createOscillator();
+                const snapGain = audioCtx.createGain();
+                snap.type = 'sine';
+                snap.frequency.setValueAtTime(1400 + Math.random() * 400, now);
+                snap.frequency.exponentialRampToValueAtTime(350, now + 0.014);
+                snapGain.gain.setValueAtTime(0.12, now);
+                snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+                snap.connect(snapGain);
+                snapGain.connect(audioCtx.destination);
+                snap.start(now);
+                snap.stop(now + 0.02);
+            }
+
+            if (audioCtx) {
+                audioCtx.resume().catch(() => {});
+                if (audioCtx.state === 'suspended') {
+                    const unlockAudio = () => {
+                        audioCtx.resume().then(() => playKeyTick()).catch(() => {});
+                    };
+                    window.addEventListener('pointerdown', unlockAudio, { once: true });
+                    window.addEventListener('keydown', unlockAudio, { once: true });
+                }
             }
 
             document.body.classList.add('intro-pending');

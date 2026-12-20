@@ -1566,10 +1566,39 @@
         window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
 
-        // Intro Title Sequence: type centered large title, then shrink to rest & reveal page
+        // Intro Title Sequence: type centered large title with keystroke audio cue, then shrink to rest & reveal page
         (function runHeroIntro() {
             const heroTitle = document.querySelector('.hero-display');
             if (!heroTitle) return;
+
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const audioCtx = AudioCtx ? new AudioCtx() : null;
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+                const unlockAudio = () => {
+                    audioCtx.resume().catch(() => {});
+                    window.removeEventListener('pointerdown', unlockAudio);
+                    window.removeEventListener('keydown', unlockAudio);
+                };
+                window.addEventListener('pointerdown', unlockAudio, { once: true });
+                window.addEventListener('keydown', unlockAudio, { once: true });
+            }
+
+            function playKeyTick() {
+                if (!audioCtx || audioCtx.state !== 'running') return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220 + Math.random() * 90, now);
+                osc.frequency.exponentialRampToValueAtTime(75, now + 0.025);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.03);
+            }
 
             document.body.classList.add('intro-pending');
             const rect = heroTitle.getBoundingClientRect();
@@ -1588,11 +1617,19 @@
 
             function typeNext() {
                 idx++;
+                let typedChar = '';
                 if (idx <= line1.length) {
+                    typedChar = line1[idx - 1];
                     heroTitle.textContent = line1.slice(0, idx);
                 } else {
-                    const l2 = line2.slice(0, idx - line1.length);
+                    const l2Idx = idx - line1.length;
+                    typedChar = line2[l2Idx - 1];
+                    const l2 = line2.slice(0, l2Idx);
                     heroTitle.innerHTML = `${line1}<br>${l2}`;
+                }
+
+                if (typedChar && typedChar !== ' ') {
+                    playKeyTick();
                 }
 
                 if (idx < fullLen) {

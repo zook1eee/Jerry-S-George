@@ -264,6 +264,18 @@
             will-change: transform, opacity;
         }
 
+        .hero-display.typing::after {
+            content: "|";
+            font-weight: 400;
+            margin-left: 4px;
+            animation: cursorBlink 0.7s steps(1) infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
         .intro-item {
             transition: opacity 0.75s var(--ease), filter 0.75s var(--ease);
         }
@@ -1541,7 +1553,7 @@
         window.addEventListener('resize', handleScrollEffects, { passive: true });
         handleScrollEffects();
 
-        // Intro Title Sequence: centered large title first, then shrink to rest & reveal page
+        // Intro Title Sequence: type centered large title, then shrink to rest & reveal page
         (function runHeroIntro() {
             const heroTitle = document.querySelector('.hero-display');
             if (!heroTitle) return;
@@ -1551,22 +1563,42 @@
             const offsetY = window.innerHeight / 2 - (rect.top + rect.height / 2);
             const startScale = window.innerWidth < 768 ? 1.18 : 1.32;
 
-            heroTitle.style.opacity = '0';
+            heroTitle.style.minHeight = `${rect.height}px`;
             heroTitle.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${startScale})`;
+            heroTitle.classList.add('typing');
+            heroTitle.innerHTML = '';
 
-            requestAnimationFrame(() => {
-                heroTitle.style.transition = 'opacity 0.55s var(--ease)';
-                heroTitle.style.opacity = '1';
+            const line1 = 'AI-First';
+            const line2 = 'QA Engineer';
+            const fullLen = line1.length + line2.length;
+            let idx = 0;
 
-                setTimeout(() => {
-                    heroTitle.style.transition = 'transform 0.9s var(--ease)';
-                    heroTitle.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            function typeNext() {
+                idx++;
+                if (idx <= line1.length) {
+                    heroTitle.textContent = line1.slice(0, idx);
+                } else {
+                    const l2 = line2.slice(0, idx - line1.length);
+                    heroTitle.innerHTML = `${line1}<br>${l2}`;
+                }
 
+                if (idx < fullLen) {
+                    setTimeout(typeNext, 65);
+                } else {
                     setTimeout(() => {
-                        document.body.classList.remove('intro-pending');
-                    }, 420);
-                }, 700);
-            });
+                        heroTitle.classList.remove('typing');
+                        heroTitle.style.minHeight = '';
+                        heroTitle.style.transition = 'transform 0.9s var(--ease)';
+                        heroTitle.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+                        setTimeout(() => {
+                            document.body.classList.remove('intro-pending');
+                        }, 420);
+                    }, 350);
+                }
+            }
+
+            setTimeout(typeNext, 200);
         })();
 
         // Contact Form Mailto Handler

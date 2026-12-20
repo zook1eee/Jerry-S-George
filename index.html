@@ -298,6 +298,19 @@
             top: -18px;
             left: clamp(2%, 8vw, 12%);
             width: clamp(56px, 7vw, 92px);
+            animation: starSpinCycle 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        @keyframes starSpinCycle {
+            0%, 28% {
+                transform: rotate(0deg);
+            }
+            42%, 74% {
+                transform: rotate(720deg);
+            }
+            88%, 100% {
+                transform: rotate(0deg);
+            }
         }
 
         .shape-bolt {
